@@ -337,42 +337,63 @@ const CATS = {
   'Прочее': {chip:{uz:'Boshqa',ru:'Прочее',en:'Other'},        one:{uz:'',ru:'',en:''},                         shape:'coat'}
 };
 /* ---------- цвета OX → подписи и оттенок кружка ---------- */
+// Цвета: русское название → подпись на 3 языках + цвет кружка. Ищем по русской части, затем по английской
+// (в OX пишут по-разному: «Бордовый - Burgundy», «Капучино-Cappucino», «Bordo - Bordo», «Qora - Black»).
 const COLORS = {
-  'Черный':     {uz:'Qora',      ru:'Чёрный',     en:'Black',  hex:'#151515'},
-  'Бежевый':    {uz:'Bej',       ru:'Бежевый',    en:'Beige',  hex:'#CDB89B'},
-  'Молочный':   {uz:'Sutrang',   ru:'Молочный',   en:'Milk',   hex:'#EFE8DA'},
-  'Серый':      {uz:'Kulrang',   ru:'Серый',      en:'Grey',   hex:'#8F8E8C'},
-  'Коричневый': {uz:'Jigarrang', ru:'Коричневый', en:'Brown',  hex:'#6A4A34'},
-  'Хаки':       {uz:'Xaki',      ru:'Хаки',       en:'Khaki',  hex:'#6E6A4F'},
-  'Бордо':      {uz:'Bordo',     ru:'Бордо',      en:'Burgundy', hex:'#5D1F27'},
-  'Темно-синий':{uz:"To'q ko'k", ru:'Тёмно-синий',en:'Navy',   hex:'#1F2A44'},
-  'Табачный':   {uz:'Tamaki rang', ru:'Табачный', en:'Tobacco', hex:'#7A5A3A'},
-  'Терракотовый':{uz:'Terrakota', ru:'Терракотовый', en:'Terracotta', hex:'#B5603F'},
-  'Белый':      {uz:'Oq',        ru:'Белый',      en:'White',  hex:'#F7F6F2'},
-  'Розовый':    {uz:'Pushti',    ru:'Розовый',    en:'Pink',   hex:'#E8B7BE'},
-  'Пудровый':   {uz:'Pudra',     ru:'Пудровый',   en:'Powder', hex:'#E5C9C0'},
-  'Пудра':      {uz:'Pudra',     ru:'Пудра',      en:'Powder', hex:'#E5C9C0'},
-  'Голубой':    {uz:'Havorang',  ru:'Голубой',    en:'Light blue', hex:'#A9C4DB'},
-  'Синий':      {uz:"Ko'k",      ru:'Синий',      en:'Blue',   hex:'#2D4A8A'},
-  'Зеленый':    {uz:'Yashil',    ru:'Зелёный',    en:'Green',  hex:'#3F6B4A'},
-  'Темно-зеленый':{uz:"To'q yashil", ru:'Тёмно-зелёный', en:'Dark green', hex:'#24402E'},
-  'Оливковый':  {uz:'Zaytun rang', ru:'Оливковый', en:'Olive', hex:'#6B6B3A'},
-  'Графит':     {uz:'Grafit',    ru:'Графит',     en:'Graphite', hex:'#3C3D3F'},
-  'Темно-серый':{uz:"To'q kulrang", ru:'Тёмно-серый', en:'Dark grey', hex:'#55565A'},
-  'Светло-серый':{uz:'Och kulrang', ru:'Светло-серый', en:'Light grey', hex:'#C4C3C0'},
-  'Шоколадный': {uz:'Shokolad',  ru:'Шоколадный', en:'Chocolate', hex:'#4A2F22'},
-  'Мокко':      {uz:'Mokko',     ru:'Мокко',      en:'Mocha',  hex:'#7B5B47'},
-  'Капучино':   {uz:'Kapuchino', ru:'Капучино',   en:'Cappuccino', hex:'#A88C74'},
-  'Песочный':   {uz:'Qum rang',  ru:'Песочный',   en:'Sand',   hex:'#D2BE9C'},
-  'Красный':    {uz:'Qizil',     ru:'Красный',    en:'Red',    hex:'#A3262A'},
-  'Изумрудный': {uz:'Zumrad',    ru:'Изумрудный', en:'Emerald', hex:'#1F6B55'},
-  'Фиолетовый': {uz:'Binafsha',  ru:'Фиолетовый', en:'Purple', hex:'#5B3A74'},
-  'Сиреневый':  {uz:'Nafarmon',  ru:'Сиреневый',  en:'Lilac',  hex:'#B7A2C8'},
-  'Горчичный':  {uz:'Xantal rang', ru:'Горчичный', en:'Mustard', hex:'#C29A2E'},
-  'Бирюзовый':  {uz:'Feruza',    ru:'Бирюзовый',  en:'Turquoise', hex:'#3E9C9B'},
-  'Мятный':     {uz:'Yalpiz rang', ru:'Мятный',   en:'Mint',   hex:'#AFD5C3'},
-  'Персиковый': {uz:'Shaftoli rang', ru:'Персиковый', en:'Peach', hex:'#E9B79A'},
-  'Кэмел':      {uz:'Kemel',     ru:'Кэмел',      en:'Camel',  hex:'#B07D4B'}
+  'Черный':       {uz:'Qora', ru:'Чёрный', en:'Black', hex:'#151515', alt:['qora','black']},
+  'Белый':        {uz:'Oq', ru:'Белый', en:'White', hex:'#F7F6F2', alt:['oq','white']},
+  'Молочный':     {uz:'Sutrang', ru:'Молочный', en:'Milk', hex:'#EFE8DA', alt:['milk','ivory','sutrang']},
+  'Кремовый':     {uz:'Krem', ru:'Кремовый', en:'Cream', hex:'#EDE3CC', alt:['cream','krem']},
+  'Светло-кремовый':{uz:'Och krem', ru:'Светло-кремовый', en:'Light cream', hex:'#F4EEE0', alt:['lightcream']},
+  'Бежевый':      {uz:'Bej', ru:'Бежевый', en:'Beige', hex:'#CDB89B', alt:['beige','bej']},
+  'Песочный':     {uz:'Qum rang', ru:'Песочный', en:'Sand', hex:'#D2BE9C', alt:['sand']},
+  'Кэмел':        {uz:'Kemel', ru:'Кэмел', en:'Camel', hex:'#B07D4B', alt:['camel','кемел','kemel']},
+  'Капучино':     {uz:'Kapuchino', ru:'Капучино', en:'Cappuccino', hex:'#A88C74', alt:['cappuccino','cappucino','kapuchino']},
+  'Мокко':        {uz:'Mokko', ru:'Мокко', en:'Mocha', hex:'#7B5B47', alt:['mocha']},
+  'Какао':        {uz:'Kakao', ru:'Какао', en:'Cocoa', hex:'#6B4A3A', alt:['cocoa','kakao']},
+  'Фундук':       {uz:'Findiq rang', ru:'Фундук', en:'Hazelnut', hex:'#8B6A4A', alt:['hazelnut','hazelnuts']},
+  'Табачный':     {uz:'Tamaki rang', ru:'Табачный', en:'Tobacco', hex:'#7A5A3A', alt:['tobacco']},
+  'Светло-коричневый':{uz:'Och jigarrang', ru:'Светло-коричневый', en:'Light brown', hex:'#9C7457', alt:['lightbrown']},
+  'Коричневый':   {uz:'Jigarrang', ru:'Коричневый', en:'Brown', hex:'#6A4A34', alt:['brown','jigarrang']},
+  'Кофейный':     {uz:'Qahva rang', ru:'Кофейный', en:'Coffee', hex:'#6F4E37', alt:['kahva','qahva','coffee']},
+  'Темно-коричневый':{uz:"To'q jigarrang", ru:'Тёмно-коричневый', en:'Dark brown', hex:'#3F2A20', alt:['darkbrown']},
+  'Шоколадный':   {uz:'Shokolad', ru:'Шоколадный', en:'Chocolate', hex:'#4A2F22', alt:['chocolate']},
+  'Терракотовый': {uz:'Terrakota', ru:'Терракотовый', en:'Terracotta', hex:'#B5603F', alt:['terracotta','терракота']},
+  'Кирпичный':    {uz:"G'isht rang", ru:'Кирпичный', en:'Brick', hex:'#9A4A34', alt:['brick']},
+  'Оранжевый':    {uz:"To'q sariq", ru:'Оранжевый', en:'Orange', hex:'#D9722B', alt:['orange']},
+  'Жёлтый':       {uz:'Sariq', ru:'Жёлтый', en:'Yellow', hex:'#E2B93B', alt:['yellow','sariq']},
+  'Горчичный':    {uz:'Xantal rang', ru:'Горчичный', en:'Mustard', hex:'#C29A2E', alt:['mustard']},
+  'Золотистый':   {uz:'Tilla rang', ru:'Золотистый', en:'Gold', hex:'#C9A450', alt:['gold','golden']},
+  'Красный':      {uz:'Qizil', ru:'Красный', en:'Red', hex:'#A3262A', alt:['red','qizil']},
+  'Бордовый':     {uz:'Bordo', ru:'Бордовый', en:'Burgundy', hex:'#5D1F27', alt:['бордо','bordo','burgundy']},
+  'Вишнёвый':     {uz:'Olcha rang', ru:'Вишнёвый', en:'Cherry', hex:'#6E1A2B', alt:['cherry']},
+  'Фуксия':       {uz:'Fuksiya', ru:'Фуксия', en:'Fuchsia', hex:'#C2307A', alt:['fuchsia']},
+  'Розовый':      {uz:'Pushti', ru:'Розовый', en:'Pink', hex:'#E8B7BE', alt:['pink','pushti']},
+  'Пудровый':     {uz:'Pudra', ru:'Пудровый', en:'Powder', hex:'#E5C9C0', alt:['пудра','pudra','powder','powdery']},
+  'Персиковый':   {uz:'Shaftoli rang', ru:'Персиковый', en:'Peach', hex:'#E9B79A', alt:['peach']},
+  'Сиреневый':    {uz:'Nafarmon', ru:'Сиреневый', en:'Lilac', hex:'#B7A2C8', alt:['lilac']},
+  'Фиолетовый':   {uz:'Binafsha', ru:'Фиолетовый', en:'Violet', hex:'#5B3A74', alt:['purple','violet','binafsha']},
+  'Индиго':       {uz:'Indigo', ru:'Индиго', en:'Indigo', hex:'#3B3F7A', alt:['indigo']},
+  'Голубой':      {uz:'Havorang', ru:'Голубой', en:'Light blue', hex:'#A9C4DB', alt:['moviy','havorang']},
+  'Светло-голубой':{uz:'Och havorang', ru:'Светло-голубой', en:'Light blue', hex:'#C3D8EA', alt:['lightblue']},
+  'Синий':        {uz:"Ko'k", ru:'Синий', en:'Blue', hex:'#2D4A8A', alt:['blue']},
+  'Электрический синий':{uz:"Yorqin ko'k", ru:'Электрический синий', en:'Electric blue', hex:'#2F5BD3', alt:['electricblue','электрик']},
+  'Темно-синий':  {uz:"To'q ko'k", ru:'Тёмно-синий', en:'Navy', hex:'#1F2A44', alt:['navy','darkblue']},
+  'Бирюзовый':    {uz:'Feruza', ru:'Бирюзовый', en:'Turquoise', hex:'#3E9C9B', alt:['turquoise']},
+  'Мятный':       {uz:'Yalpiz rang', ru:'Мятный', en:'Mint', hex:'#AFD5C3', alt:['mint']},
+  'Светло-зеленый':{uz:'Och yashil', ru:'Светло-зелёный', en:'Light green', hex:'#A9C9A4', alt:['lightgreen']},
+  'Зеленый':      {uz:'Yashil', ru:'Зелёный', en:'Green', hex:'#3F6B4A', alt:['green','yashil']},
+  'Темно-зеленый':{uz:"To'q yashil", ru:'Тёмно-зелёный', en:'Dark green', hex:'#24402E', alt:['darkgreen']},
+  'Изумрудный':   {uz:'Zumrad', ru:'Изумрудный', en:'Emerald', hex:'#1F6B55', alt:['emerald']},
+  'Валютный':     {uz:'Valyuta rang', ru:'Валютный', en:'Currency green', hex:'#5F7F5C', alt:['currency']},
+  'Оливковый':    {uz:'Zaytun rang', ru:'Оливковый', en:'Olive', hex:'#6B6B3A', alt:['olive']},
+  'Хаки':         {uz:'Xaki', ru:'Хаки', en:'Khaki', hex:'#6E6A4F', alt:['khaki','xaki']},
+  'Светло-хаки':  {uz:'Och xaki', ru:'Светло-хаки', en:'Pale khaki', hex:'#A9A27E', alt:['palekhaki','lightkhaki']},
+  'Светло-серый': {uz:'Och kulrang', ru:'Светло-серый', en:'Light grey', hex:'#C4C3C0', alt:['lightgrey','lightgray']},
+  'Серый':        {uz:'Kulrang', ru:'Серый', en:'Grey', hex:'#8F8E8C', alt:['grey','gray','kulrang']},
+  'Темно-серый':  {uz:"To'q kulrang", ru:'Тёмно-серый', en:'Dark grey', hex:'#55565A', alt:['темноесерый','darkgrey','darkgray']},
+  'Графит':       {uz:'Grafit', ru:'Графит', en:'Graphite', hex:'#3C3D3F', alt:['graphite']},
+  'Мрамор':       {uz:'Marmar', ru:'Мрамор', en:'Marble', hex:'#D9D6D0', alt:['marmar','marble']}
 };
 
 // свойства модели из OX → подписи в карточке
@@ -447,16 +468,49 @@ const t = (k, ...a) => { const v = (I18N[S.lang] || I18N.uz)[k]; return typeof v
 const L = o => (o && typeof o === 'object') ? (o[S.lang] || o.uz || Object.values(o)[0]) : (o || '');
 const catOne = c => CATS[c] ? CATS[c].one[S.lang] : c;
 const catChip = c => CATS[c] ? CATS[c].chip[S.lang] : c;
-// цвет из OX: «Чёрный - Black» → ищем по русской части (ё = е); нет в словаре — показываем как в OX
-const normC = c => String(c || '').split(' - ')[0].trim().toLowerCase().replace(/ё/g, 'е');
-const COLOR_IDX = {}; Object.entries(COLORS).forEach(([k, v]) => { COLOR_IDX[normC(k)] = v; });
-function colorName(c){
-  const v = COLOR_IDX[normC(c)];
-  if (v) return v[S.lang];
-  const parts = String(c || '').split(' - ');
-  return (S.lang === 'en' && parts[1]) ? parts[1].trim() : parts[0].trim();
+const LOOK = {'а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','к':'k','м':'m','т':'t','н':'h','в':'b'};
+const ckey = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, '');
+const ckeyEn = s => ckey(s).replace(/[а-я]/g, ch => LOOK[ch] || ch);          // «Сurrency» с русской С
+const COLOR_IDX = {};
+Object.entries(COLORS).forEach(([k, v]) => { COLOR_IDX[ckey(k)] = v; COLOR_IDX[ckey(v.ru)] = v; COLOR_IDX[ckey(v.en)] = v; (v.alt || []).forEach(a => { COLOR_IDX[ckey(a)] = v; }); });
+// «Бордовый - Burgundy» / «Капучино-Cappucino» / «Синий-Dark blue» → [рус, англ]
+function splitColor(c){
+  const raw = String(c || '').replace(/^\s*\([^)]*\)\s*/, '').replace(/[\s,]+$/, '');
+  let m = raw.split(/\s+-\s+/);
+  if (m.length >= 2) return [m[0].trim(), m.slice(1).join(' - ').trim()];
+  m = raw.match(/^([^A-Za-z]*[а-яё])-([A-Za-z].*)$/i);
+  return m ? [m[1].trim(), m[2].trim()] : [raw.trim(), ''];
 }
-const colorHex = c => (COLOR_IDX[normC(c)] || {}).hex || '#BDB6AD';
+const _cinfo = {};
+function colorInfo(c){
+  if (_cinfo[c]) return _cinfo[c];
+  const [ru, en] = splitColor(c);
+  const ruV = COLOR_IDX[ckey(ru)], enV = COLOR_IDX[ckeyEn(en)];
+  // английская часть точнее, если в ней оттенок: «Синий-Dark blue» → тёмно-синий
+  let v = (/^(dark|light|pale|electric)\b/i.test(en) && enV) ? enV : (ruV || enV || COLOR_IDX[ckeyEn(ru)]);
+  let hex2 = null, hex = v && v.hex;
+  if (!v) {                                                    // двухцветные: «Белый-Чёрный», «Серый-Белый»
+    const p = ru.split(/\s*-\s*/);
+    if (p.length === 2 && COLOR_IDX[ckey(p[0])] && COLOR_IDX[ckey(p[1])]) { hex = COLOR_IDX[ckey(p[0])].hex; hex2 = COLOR_IDX[ckey(p[1])].hex; }
+  }
+  if (!hex) {                                                  // «светло-…» / «тёмно-…» незнакомого оттенка
+    const k = ckey(ru), base = Object.keys(COLOR_IDX).filter(x => x.length > 3 && k.endsWith(x)).sort((a, b) => b.length - a.length)[0];
+    if (base) { hex = COLOR_IDX[base].hex; if (/^светл/.test(k)) hex = mix(hex, '#FFFFFF', .45); else if (/^темн/.test(k)) hex = mix(hex, '#000000', .35); }
+  }
+  return (_cinfo[c] = { v, ru, en, hex: hex || '#BDB6AD', hex2 });
+}
+function mix(a, b, t){
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b);
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+function colorName(c){
+  if (!String(c || '').trim()) return '—';                   // у модели в OX не указан цвет
+  const ci = colorInfo(c);
+  if (ci.v) return ci.v[S.lang];
+  return (S.lang === 'en' && ci.en) ? ci.en : ci.ru;
+}
+const colorHex = c => colorInfo(c).hex;
+const colorBg = c => { const ci = colorInfo(c); return ci.hex2 ? `linear-gradient(135deg, ${ci.hex} 50%, ${ci.hex2} 50%)` : ci.hex; };
 const titleOf = it => `${catOne(it.category)} ${it.name}`;
 
 function fmtPrice(n){
@@ -693,7 +747,7 @@ function renderProduct(){
   const it = BY_ID[S.pid]; if (!it) return;
   const c = S.pcolor, fav = FAVS.has(it.id);
   const colorSizes = new Set(Object.entries(it.stock[c] || {}).filter(([, st]) => Object.values(st).some(q => q > 0)).map(([sz]) => String(sz)));
-  const sw = it._colors.map(col => `<button class="sw ${col === c ? 'on' : ''}" data-color="${esc(col)}" style="background:${colorHex(col)}" aria-label="${esc(colorName(col))}"></button>`).join('');
+  const sw = it._colors.map(col => `<button class="sw ${col === c ? 'on' : ''}" data-color="${esc(col)}" style="background:${colorBg(col)}" aria-label="${esc(colorName(col))}"></button>`).join('');
   const sz = it._sizes.map(s => `<button class="sz ${S.psize === s ? 'on' : ''}" data-psize="${s}" ${colorSizes.has(s) ? '' : 'disabled'}>${s}</button>`).join('');
   let storeSec;
   if (S.psize == null) {
