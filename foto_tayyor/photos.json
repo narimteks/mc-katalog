@@ -83,6 +83,12 @@
   "Бежевый": [
    "23-010-tr-021_bezhevyy_1.webp"
   ],
+  "Бирюзовый": [
+   "23-010-tr-021_biryuzovyy_1.webp",
+   "23-010-tr-021_biryuzovyy_2.webp",
+   "23-010-tr-021_biryuzovyy_3.webp",
+   "23-010-tr-021_biryuzovyy_4.webp"
+  ],
   "Светло-зелёный": [
    "23-010-tr-021_svetlo-zelenyy_1.webp"
   ]
@@ -201,16 +207,6 @@
  "23-018 N-219": {
   "Малиновый": [
    "23-018-n-219_malinovyy_1.webp"
-  ]
- },
- "23-018 Pol": {
-  "Темно-синий": [
-   "23-018-pol_temno-siniy_1.webp"
-  ]
- },
- "23-018 Pol-1": {
-  "Темно-синий": [
-   "23-018-pol-1_temno-siniy_1.webp"
   ]
  },
  "23-018 YalPol": {
@@ -346,6 +342,9 @@
   "Оливковый": [
    "23-020-tensel_olivkovyy_1.webp"
   ],
+  "Темно-синий": [
+   "23-020-tensel_temno-siniy_1.webp"
+  ],
   "Чёрный": [
    "23-020-tensel_chernyy_1.webp",
    "23-020-tensel_chernyy_2.webp",
@@ -457,6 +456,11 @@
  "23-032 Vilvet": {
   "Розовый": [
    "23-032-vilvet_rozovyy_1.webp"
+  ]
+ },
+ "23-0323 Linen": {
+  "Хаки": [
+   "23-0323-linen_haki_1.webp"
   ]
  },
  "23-0323 Linen-1": {
